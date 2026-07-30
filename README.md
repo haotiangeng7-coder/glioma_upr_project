@@ -1,15 +1,26 @@
-# A 15-Gene Unfolded Protein Response Signature for Prognostic Risk Stratification and Immunotherapy Guidance in Glioma
+# Unfolded Protein Response Activation Defines an IDH-Independent Immune-Exclusion Program in Glioma, Anchored by the Inflammatory Caspase CASP4
 
 This repository contains the complete analysis code for the manuscript
-"A 15-Gene Unfolded Protein Response Signature for Prognostic Risk
-Stratification and Immunotherapy Guidance in Glioma." The analysis
-encompasses: single-cell characterization of UPR activity across the
-glioma tumor microenvironment; bulk transcriptomic consensus clustering
-to define UPR-driven molecular subtypes; a two-stage LASSO pipeline with
-110-combination benchmarking and 5x5 nested cross-validation to build a
-15-gene UIRS prognostic model; and clinical translation analyses
-including immunotherapy response prediction, drug sensitivity, and CMap
-connectivity mapping.
+"Unfolded Protein Response Activation Defines an IDH-Independent
+Immune-Exclusion Program in Glioma, Anchored by the Inflammatory Caspase
+CASP4." The analysis integrates a single-cell reference landscape of UPR
+activity across the glioma tumor microenvironment; bulk transcriptomic
+consensus clustering into UPR-driven molecular subtypes; immune
+characterization defining an IDH-independent immune-exclusion gene
+program; an IDH-stratified meta-analysis anchoring the program to the
+inflammatory caspase CASP4; and a 15-gene UPR-immune risk score (UIRS)
+built with a two-stage LASSO / 110-combination benchmark and validated
+across five external cohorts.
+
+> **Note on scope.** This repository is the full analysis pipeline
+> developed over the life of the project and is a *superset* of the
+> analyses reported in the current manuscript. Several exploratory
+> modules present in the code — immunotherapy-response prediction, drug
+> sensitivity, Connectivity-Map analysis, and the clinical nomogram — are
+> **not** part of the current manuscript and are retained here only for
+> provenance. The manuscript's conclusions rest on the single-cell,
+> subtyping, immune-characterization, CASP4 meta-analysis, and
+> UIRS-validation analyses.
 
 ## Repository structure
 
@@ -27,13 +38,13 @@ connectivity mapping.
 │                              nomogram, permutation tests
 ├── 06_clinical_translation/   Part 4: immunotherapy prediction, drug
 │                              sensitivity, CMap analysis, hub gene analysis
+│                              (exploratory; not reported in the manuscript)
 ├── 07_revision_analyses/      Revision analyses: GSE182109 scRNA validation,
 │                              published signature comparison, nomogram
 │                              calibration, pseudobulk DESeq2, IDHwt
 │                              improvement, GSE16011 validation, permutation
 │                              tests, TIDE prediction
-├── figures/                   Figure generation: main figures (Fig1-8),
-│                              composite assembly, supplementary figures
+├── figures/                   Figure generation and composite assembly
 ├── run_all.R                  Master pipeline script
 ├── requirements.md            Package versions and dependencies
 ├── LICENSE                    MIT License
@@ -71,4 +82,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## Citation
 
-Geng H, et al. A 15-Gene Unfolded Protein Response Signature Enables Prognostic Stratification Across Glioma Molecular Subtypes and Reveals an Immune-Excluded Tumor Microenvironment. Journal of Neuro-Oncology. 2026 (under review). DOI: TBD
+Geng H. Unfolded Protein Response Activation Defines an IDH-Independent Immune-Exclusion Program in Glioma, Anchored by the Inflammatory Caspase CASP4. Manuscript in preparation, 2026.
