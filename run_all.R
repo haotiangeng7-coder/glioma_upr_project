@@ -1,6 +1,6 @@
 ###############################################################################
 # run_all.R
-# 主运行脚本 — 按顺序执行所有分析
+# 主运行脚本 — 按顺序执行核心分析
 #
 # 脑胶质瘤UPR驱动免疫微环境重塑研究
 # Unfolded Protein Response-Driven Immune Remodeling in Glioma
@@ -16,6 +16,11 @@
 # 3. 部分脚本需要先下载数据（见01_data_download/）
 # 4. 外部工具结果（TIDE, CMap）需要手动上传和下载
 #
+# 本脚本执行 00–06 的核心流程。修回分析（07/08）与出图脚本
+# （figures/current）在开发过程中始终是各自独立调用的，从未作为
+# 同一个 R 会话里的连续 source() 跑过，因此本脚本不代为 source，
+# 只在结尾列出可单独运行的入口，见 "Standalone entry points"。
+#
 # 项目结构:
 #   00_setup/           - 环境配置
 #   01_data_download/   - 数据下载
@@ -23,7 +28,11 @@
 #   03_single_cell/     - Part 1: 单细胞分析
 #   04_bulk_subtyping/  - Part 2: Bulk分子分型
 #   05_ml_model/        - Part 3: 机器学习预后模型
-#   06_clinical_translation/ - Part 4: 临床转化分析
+#   06_clinical_translation/ - Part 4: 临床转化（探索性，未写入当前稿件）
+#   07_revision_analyses/    - 第一轮修回分析
+#   08_revision2_analyses/   - 第二轮修回分析（IDH 分层、稳健性、CASP4/BLOC1S1）
+#   figures/current/    - 当前稿件 Figure 4、Figure 5、Supplementary Figure S1
+#   figures/legacy_eight_figure_layout/ - 早期八图版式的出图脚本（仅存档）
 #   figures/            - 输出图表
 #   results/            - 输出结果表格
 #   data/raw/           - 原始数据
@@ -63,7 +72,7 @@ source("01_data_download/download_geo.R")
 cat("  2.4 scRNA-seq data...\n")
 source("01_data_download/download_scrna.R")
 
-# ============ Part 1: 单细胞分析 (Figures 1-2) ============
+# ============ Part 1: 单细胞分析 ============
 cat("\n╔═══ Part 1: Single-Cell Analysis ═══╗\n")
 
 cat("  1.1 Preprocessing...\n")
@@ -81,7 +90,7 @@ source("03_single_cell/04_differential_analysis.R")
 cat("  1.5 CellChat analysis...\n")
 source("03_single_cell/05_cellchat.R")
 
-# ============ Part 2: Bulk分子分型 (Figures 3-4) ============
+# ============ Part 2: Bulk分子分型 ============
 cat("\n╔═══ Part 2: Bulk Molecular Subtyping ═══╗\n")
 
 cat("  2.1 UPR landscape...\n")
@@ -102,7 +111,7 @@ source("04_bulk_subtyping/05_genomic_analysis.R")
 cat("  2.6 Pathway analysis...\n")
 source("04_bulk_subtyping/06_pathway_analysis.R")
 
-# ============ Part 3: 机器学习模型 (Figures 5-6) ============
+# ============ Part 3: 机器学习模型 ============
 cat("\n╔═══ Part 3: Machine Learning Model ═══╗\n")
 
 cat("  3.1 Feature selection...\n")
@@ -120,8 +129,9 @@ source("05_ml_model/04_independent_prognosis.R")
 cat("  3.5 Nomogram...\n")
 source("05_ml_model/05_nomogram.R")
 
-# ============ Part 4: 临床转化 (Figures 7-8) ============
-cat("\n╔═══ Part 4: Clinical Translation ═══╗\n")
+# ============ Part 4: 临床转化（探索性） ============
+# 本部分不写入当前稿件，保留仅为溯源。
+cat("\n╔═══ Part 4: Clinical Translation (exploratory) ═══╗\n")
 
 cat("  4.1 Immunotherapy prediction...\n")
 source("06_clinical_translation/01_immunotherapy_prediction.R")
@@ -141,7 +151,7 @@ elapsed <- difftime(end_time, start_time, units = "hours")
 
 cat(sprintf("\n
 ╔══════════════════════════════════════════════════════════════════╗
-║                    ANALYSIS COMPLETED                           ║
+║                CORE PIPELINE COMPLETED                          ║
 ║  Total time: %.1f hours                                         ║
 ║  Figures: %s                                                    ║
 ║  Results: %s                                                    ║
@@ -159,3 +169,17 @@ for (f in fig_files) cat(sprintf("  - %s\n", f))
 cat("\nGenerated result files:\n")
 res_files <- list.files(RES_DIR, pattern = "\\.(csv|RData)$")
 for (f in res_files) cat(sprintf("  - %s\n", f))
+
+# ============ Standalone entry points ============
+# 修回分析与出图脚本各自独立运行，每个脚本自行读取所需输入。
+# 从仓库根目录逐个调用，例如：
+#   Rscript 08_revision2_analyses/bloc1s1_genomic/idh_stratified/01_idh_stratified_cox_meta.R
+# 出图顺序：先跑 figures/current 下的面板脚本所依赖的分析，
+# 再跑 07_assemble_fig4.R / 08_supp_fig_s5.R / fig5_render_all.R。
+cat("\n=== Standalone entry points (run individually) ===\n")
+for (d in c("07_revision_analyses", "08_revision2_analyses", "figures/current")) {
+  f <- list.files(d, pattern = "\\.(R|py)$", recursive = TRUE)
+  cat(sprintf("\n%s (%d scripts):\n", d, length(f)))
+  for (x in sort(f)) cat(sprintf("  - %s/%s\n", d, x))
+}
+cat("\nSee figures/README.md for which script produces which figure.\n")

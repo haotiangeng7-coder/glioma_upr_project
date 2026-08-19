@@ -1,4 +1,33 @@
 ###############################################################################
+# PROVENANCE BANNER (added during the Molecular Neurobiology revision)
+#
+# This script scores the top-ranked combination from the algorithm benchmark
+# in results/ml_combination_results.csv. That winner is a random survival
+# forest, so `final_built` here is a 16-gene rfsrc model whose CGGA-batch1
+# concordance index is 0.6468. It is NOT the published UIRS.
+#
+# The published UIRS is the 15-gene LASSO -> Cox proportional-hazards
+# signature built by 05_ml_model/coxph_interpretable_model.R and stored in
+# data/processed/coxph_interpretable_model.RData (CGGA-batch1 C = 0.7279).
+# Every UIRS number in the manuscript comes from that object.
+#
+# Consequences, all deliberate:
+#   * The figure prefixes below (Fig5C-H) refer to the pre-revision
+#     eight-figure layout, not to any figure of the current manuscript.
+#   * The AUC table written by this script is the benchmark model's, and is
+#     written to results/benchmark_rsf_auc_summary.csv so that it cannot
+#     collide with results/uirs_auc_summary.csv. The authoritative UIRS
+#     discrimination table is results/uirs_performance_summary.csv, written
+#     by 05_ml_model/uirs_performance_summary.R.
+#   * The time-dependent ROC horizons are days (365 / 1095 / 1825), matching
+#     the Methods. They were previously c(12, 36, 60) on a time/30 axis,
+#     i.e. 360 / 1080 / 1800 days, which is not what "1, 3 and 5 years"
+#     means and gave AUCs differing in the third decimal.
+#
+# See results/PROVENANCE_NOTES.md.
+###############################################################################
+
+###############################################################################
 # 03_risk_score.R
 # 基于最优模型计算UPR-Immune Risk Score (UIRS)
 # 训练集嵌套CV + 调优验证 + 盲测试集 K-M
@@ -22,6 +51,9 @@ library(cowplot)
 library(dplyr)
 
 set.seed(SEED)
+
+# Time-dependent ROC horizons, in days (1, 3 and 5 years).
+HORIZON_DAYS <- c(365, 1095, 1825)
 load(file.path(DATA_PROC, "ml_combination_results.RData"))
 load(file.path(DATA_PROC, "feature_selection_results.RData"))
 load(file.path(DATA_PROC, "tcga_glioma_expression.RData"))
@@ -105,7 +137,8 @@ risk_group_train <- ifelse(risk_score_train > median_cut, "High", "Low")
 message("=== Training set K-M analysis ===")
 
 surv_train <- data.frame(
-  time       = train_expr$time / 30,
+  time       = train_expr$time / 30,   # months, for the K-M x-axis
+  time_days  = train_expr$time,        # original scale, for timeROC
   status     = train_expr$status,
   risk_score = risk_score_train,
   risk_group = factor(risk_group_train, levels = c("Low", "High"))
@@ -163,7 +196,8 @@ run_validation_km <- function(val_df, val_name, fig_prefix, fig_label) {
   risk_group_val <- ifelse(risk_score_val > val_median, "High", "Low")
 
   surv_val <- data.frame(
-    time       = val_df$time / 30,
+    time       = val_df$time / 30,     # months, for the K-M x-axis
+    time_days  = val_df$time,          # original scale, for timeROC
     status     = val_df$status,
     risk_score = risk_score_val,
     risk_group = factor(risk_group_val, levels = c("Low", "High"))
@@ -243,16 +277,16 @@ message("\n=== Time-dependent ROC analysis ===")
 plot_timeROC <- function(surv_data, dataset_name, fig_prefix) {
   tryCatch({
     # 过滤有效数据
-    valid <- complete.cases(surv_data$time, surv_data$status, surv_data$risk_score) &
-             surv_data$time > 0
+    valid <- complete.cases(surv_data$time_days, surv_data$status, surv_data$risk_score) &
+             surv_data$time_days > 0
     sv <- surv_data[valid, ]
 
     troc <- timeROC(
-      T     = sv$time,
+      T     = sv$time_days,
       delta = sv$status,
       marker = sv$risk_score,
       cause = 1,
-      times = c(12, 36, 60),
+      times = HORIZON_DAYS,
       iid   = TRUE
     )
 
@@ -262,9 +296,9 @@ plot_timeROC <- function(surv_data, dataset_name, fig_prefix) {
 
     pdf(file.path(FIG_DIR, paste0(fig_prefix, "_timeROC_", dataset_name, ".pdf")),
         width = 7, height = 6)
-    plot(troc, time = 12, col = "#E64B35", lwd = 2, title = FALSE)
-    plot(troc, time = 36, col = "#4DBBD5", lwd = 2, add = TRUE)
-    plot(troc, time = 60, col = "#00A087", lwd = 2, add = TRUE)
+    plot(troc, time = HORIZON_DAYS[1], col = "#E64B35", lwd = 2, title = FALSE)
+    plot(troc, time = HORIZON_DAYS[2], col = "#4DBBD5", lwd = 2, add = TRUE)
+    plot(troc, time = HORIZON_DAYS[3], col = "#00A087", lwd = 2, add = TRUE)
     legend("bottomright",
            legend = c(
              sprintf("1-year AUC = %.3f", auc_vals[1]),
@@ -382,7 +416,7 @@ for (vn in names(validation_results)) {
 }
 
 write.csv(auc_summary,
-          file.path(RES_DIR, "uirs_auc_summary.csv"), row.names = FALSE)
+          file.path(RES_DIR, "benchmark_rsf_auc_summary.csv"), row.names = FALSE)
 message("\nAUC summary:")
 print(auc_summary)
 

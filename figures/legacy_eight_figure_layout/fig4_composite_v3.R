@@ -1,4 +1,31 @@
 ###############################################################################
+# PROVENANCE BANNER (added during the Molecular Neurobiology revision)
+#
+# This script reproduces the PRE-REVISION eight-figure layout. It produces
+# Figures_v2/Figure4_composite.pdf, which is not a figure of the current
+# five-figure manuscript. Figure 5 of the current manuscript is produced by
+# figures/current/fig5_render_all.R.
+#
+# Two things in here must not be mistaken for current results.
+#
+#   * Panels D, E and F load data/processed/risk_model_final.RData. That
+#     object is the algorithm-benchmark winner, a 16-gene random survival
+#     forest with CGGA-batch1 C = 0.6468. It is NOT the published UIRS, which
+#     is the 15-gene LASSO -> Cox signature in
+#     data/processed/coxph_interpretable_model.RData (CGGA-batch1 C = 0.7279).
+#     Panel G reloads that CoxPH object separately, which is why only panel G
+#     carries UIRS numbers.
+#
+#   * Panel C reads results/permutation_test_uirs_coxph.csv, the superseded
+#     1,000-iteration permutation run (p = 0.0150). The manuscript reports the
+#     10,000-iteration run in results/revision2_robustness/ (p = 0.0016). The
+#     older file is read here deliberately, so that this script keeps
+#     reproducing the figure it originally produced.
+#
+# See results/PROVENANCE_NOTES.md.
+###############################################################################
+
+###############################################################################
 # fig4_composite_v3.R
 # Figure 4 composite — machine-learning model (7 panels)
 # Panels:
@@ -301,9 +328,11 @@ if (file.exists(perm_rds)) {
   }, error = function(e) message("  Could not load perm RDS: ", e$message))
 }
 if (is.null(null_dist)) {
-  message("  Drawing null dist from N(null_mean, null_sd)")
-  set.seed(42)
-  null_dist <- rnorm(n_perm, mean = null_mean, sd = null_sd)
+  stop("No permuted null distribution found in ", perm_rds, ".\n",
+       "Panel C plots the real permuted concordance indices and has no ",
+       "substitute. Re-run 05_ml_model/permutation_test_uirs_coxph.R to ",
+       "regenerate them; do not approximate the null from its mean and ",
+       "standard deviation.")
 }
 
 perm_df <- data.frame(null_cindex = null_dist)
