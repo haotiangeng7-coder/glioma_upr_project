@@ -1,5 +1,6 @@
 # ============================================================================
-# Panel 4H: BLOC1S1-program correlation heatmap.
+# Supplementary Figure S1: BLOC1S1-program correlation heatmap.
+# (Built here as a reusable panel; rendered standalone by 08_supp_fig_s1.R.)
 # 4 rows (UPR-branch / ALR scores) x up to 16 columns (cell types x 2
 # datasets). Fill = Spearman rho (diverging RdBu, centered 0); ONLY FDR
 # q<0.05 cells are colored -- non-significant cells shown flat grey, and
@@ -56,7 +57,7 @@ ROW_LABELS <- c(IRE1_XBP1 = "IRE1/XBP1", PERK_mean = "PERK/ATF4",
 DATASETS <- c("GSE131928_discovery", "GSE182109_validation")
 DS_LABEL <- c(GSE131928_discovery = "Discovery", GSE182109_validation = "Validation")
 
-build_panel_4H <- function(cell_side = 4) {
+build_supp_s1 <- function(cell_side = 4) {
   d <- read.csv(file.path(RESD_SC, "fdr_corrected/all_pseudobulk_fdr_corrected.csv"))
   d$cell_type <- gsub("_", " ", d$cell_type)
   d <- d[d$gene == "BLOC1S1", ]
@@ -111,7 +112,7 @@ build_panel_4H <- function(cell_side = 4) {
   # cell_side (mm): single square-cell parameter (figure-aspect-integrity.md),
   # passed in via the function argument -- default 4mm (Fig4's compressed
   # row-4 slot); callers rendering this heatmap at its own larger final size
-  # (e.g. Supplementary Figure S5) pass a bigger value here, never rescale
+  # (e.g. Supplementary Figure S1) pass a bigger value here, never rescale
   # an already-fixed-size render.
   ht <- Heatmap(
     disp_mat, name = "rho_q005",
@@ -154,8 +155,8 @@ build_panel_4H <- function(cell_side = 4) {
 # ComplexHeatmap draws via its own grid calls; wrap in a function that draws
 # directly into the currently-pushed viewport (draw(..., newpage = FALSE)),
 # mirroring the pattern already validated for the panel-4A pathway legend.
-draw_panel_4H <- function(cell_side = 4, tag = "h") {
-  ht <- build_panel_4H(cell_side = cell_side)
+draw_supp_s1 <- function(cell_side = 4, tag = NULL) {
+  ht <- build_supp_s1(cell_side = cell_side)
   ComplexHeatmap::draw(ht, heatmap_legend_side = "right", annotation_legend_side = "right",
                         merge_legend = TRUE, padding = unit(c(1, 2, 1, 2), "mm"), newpage = FALSE)
   if (!is.null(tag)) {

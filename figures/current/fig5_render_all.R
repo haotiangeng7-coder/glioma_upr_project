@@ -141,7 +141,7 @@ GEOM$text_mm_8pt <- 2.85
 showtext::showtext_auto(FALSE)
 
 RESULTS <- "results"
-DATA_DIR <- "/tmp/claude-1015/-mnt-nvme1n1-shuoc-glioma-upr-project/dcd12aba-10b5-4084-91b2-48b3e6e78956/scratchpad/fig5_data"
+DATA_DIR <- file.path(RESULTS, "fig5_source_data")
 OUT_DIR <- "figures"
 
 # Fixed encoding vocabulary for this figure (kept consistent across all 6 panels):

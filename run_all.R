@@ -175,7 +175,7 @@ for (f in res_files) cat(sprintf("  - %s\n", f))
 # 从仓库根目录逐个调用，例如：
 #   Rscript 08_revision2_analyses/bloc1s1_genomic/idh_stratified/01_idh_stratified_cox_meta.R
 # 出图顺序：先跑 figures/current 下的面板脚本所依赖的分析，
-# 再跑 07_assemble_fig4.R / 08_supp_fig_s5.R / fig5_render_all.R。
+# 再跑 07_assemble_fig4.R / 08_supp_fig_s1.R / fig5_render_all.R。
 cat("\n=== Standalone entry points (run individually) ===\n")
 for (d in c("07_revision_analyses", "08_revision2_analyses", "figures/current")) {
   f <- list.files(d, pattern = "\\.(R|py)$", recursive = TRUE)

@@ -298,7 +298,7 @@ if (!is.null(tide_exclusion_genes) && length(tide_exclusion_genes) > 0) {
     "ssGSEA Immune_exclusion genes (7): TGFB1 TGFB2 TGFB3 VEGFA VEGFB IL10 WNT5A",
     "TIDE exclusion: large continuous weight matrix (22786 Entrez IDs x 3 signatures: MDSC, CAF, TAM M2)",
     "Gene-level overlap: unable to extract symbol list programmatically via reticulate.",
-    "Both are transcriptional signatures from the same bulk matrix -> not independent."
+    "Both are transcriptional signatures derived from the same bulk matrix and are therefore not independent."
   ), file.path(OUT, "exclusion_gene_overlap.txt"))
 }
 

@@ -1,5 +1,5 @@
 # ============================================================================
-# Panel 4I: BLOC1S1-UPR-ALR proposed mechanistic hypothesis schematic
+# Panel 4H: BLOC1S1-UPR-ALR proposed mechanistic hypothesis schematic
 # (box-and-arrow diagram; per sci-plot Step 3b this is a schematic panel, not
 # a data plot -- labeled boxes/arrows and short evidence-tier tags on each
 # arrow ARE this panel's content).
@@ -8,7 +8,8 @@
 # as validated fact):
 #  - SOLID arrow: ATF6-branch UPR activity <-> BLOC1S1 correlation is REAL,
 #    data-driven evidence from this study (cross-platform replicated,
-#    q<0.05 in both discovery and validation scRNA cohorts -- see panel 4H).
+#    q<0.05 in both discovery and validation scRNA cohorts -- see
+#    Supplementary Figure S1).
 #  - DASHED arrows + "?" glyph: the downstream mechanistic steps (BLOC1S1 ->
 #    autophagic lysosome reformation -> KIF5B/ARL8B-mediated autolysosome
 #    tubulation) are HYPOTHESIS ONLY -- established in hepatocytes (Wu et al.
@@ -102,7 +103,7 @@ arrows_df <- data.frame(
 # label y (bottom-anchor, vjust=0) raised from box_top+1.8 to box_top+2.4:
 # the 2-line label text block grew from ~4.4pt (~3.1mm tall) to 8pt
 # (~5.1mm tall) and needs more clearance both from the boxes below and the
-# title separator above (see build_panel_4I()'s separator y, moved
+# title separator above (see build_panel_4H()'s separator y, moved
 # 30.8->29.5 for the same reason -- verified by direct measurement that
 # adjacent arrow-label text spans (each up to 32.46mm wide, centered
 # 43mm apart) clear each other by >9mm and clear the separator by 2mm).
@@ -119,7 +120,7 @@ arrow_labels <- data.frame(
 
 qmark <- data.frame(x = (arrow_from_x[2:3] + arrow_to_x[2:3]) / 2, y = box_y + box_h / 2 + 0.3)
 
-build_panel_4I <- function() {
+build_panel_4H <- function() {
   ggplot() +
     # short categorical title (top) -- NOT a disclaimer sentence; the
     # negative-evidence detail lives in the caption only. Coordinator-fixed

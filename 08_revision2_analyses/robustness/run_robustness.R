@@ -479,7 +479,7 @@ cat(sprintf("Calibration curve data: %d rows across 3 cohorts\n", nrow(cc_all)))
 cat("\n=== [COMPLETE] Writing master summary ===\n")
 
 lines <- c(
-  "# UIRS Robustness Analysis — Complete Results",
+  "# UIRS Robustness Analysis: Complete Results",
   "",
   "## Permutation test (locked UIRS, 10,000 iterations on CGGA-b1)",
   sprintf("- Observed C-index: %.4f", obs_c),

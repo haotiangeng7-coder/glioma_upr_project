@@ -1,7 +1,10 @@
 ###############################################################################
-# orthogonal_deconv_validation.R
-# Orthogonal deconvolution validation: MCP-counter vs ssGSEA (Charoentong).
-# Validates that UPR-subtype immune differences are not ssGSEA-method artifacts.
+# deconv_method_concordance.R
+# Method concordance: MCP-counter versus ssGSEA (Charoentong), both computed on
+# the same TCGA bulk expression matrix. These are two scoring methods applied to
+# one data source, not independent measurements, so agreement here tests whether
+# the UPR-subtype immune differences are specific to ssGSEA; it is not independent
+# validation.
 # Also: CASP4 correlation with MCP-counter scores (IDH-stratified).
 ###############################################################################
 
@@ -287,10 +290,10 @@ write.csv(casp4_mcp_idhwt, file.path(OUT_DIR, "casp4_mcp_correlation_idhwt.csv")
 write.csv(casp4_mcp_idhmut, file.path(OUT_DIR, "casp4_mcp_correlation_idhmut.csv"), row.names = FALSE)
 
 # ============================================================================
-# 6. Summary — does orthogonal deconvolution replicate the core findings?
+# 6. Summary — do the two scoring methods agree on the core findings?
 # ============================================================================
 cat("\n============================================================\n")
-cat("6. BOTTOM LINE: Orthogonal validation summary\n")
+cat("6. BOTTOM LINE: method concordance summary\n")
 cat("============================================================\n")
 
 # Check: is Monocytic lineage (MCP) significantly different by UPR subtype in both IDH strata?

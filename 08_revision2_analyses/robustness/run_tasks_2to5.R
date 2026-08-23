@@ -264,7 +264,7 @@ n_per  <- get_val("n_perm")
 n_val  <- get_val("n_valid")
 
 lines <- c(
-  "# UIRS Robustness Analysis -- Complete Results",
+  "# UIRS Robustness Analysis: Complete Results",
   "",
   "## 1. Permutation test (10,000 iterations, CGGA-batch1)",
   sprintf("- Observed UIRS C-index: **%.4f**", obs_c),

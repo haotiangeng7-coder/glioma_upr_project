@@ -368,8 +368,8 @@ nomo_c_b2_norev <- boot_c(cgga_b2_nomo$OS_months, cgga_b2_nomo$OS,
                           lp_b2, B = 1000, reverse = FALSE)
 
 # Check LP direction
-direction_b1 <- if (nomo_c_b1_rev$cindex >= 0.5) "correct" else "REVERSED"
-direction_b2 <- if (nomo_c_b2_rev$cindex >= 0.5) "correct" else "REVERSED"
+direction_b1 <- if (nomo_c_b1_rev$cindex >= 0.5) "correct" else "reversed"
+direction_b2 <- if (nomo_c_b2_rev$cindex >= 0.5) "correct" else "reversed"
 
 for (tmp in list(
   list(label = "CGGA-b1 UIRS_z", r = zrisk_c_b1),
@@ -579,7 +579,7 @@ cindex_improved_b1 <- nomo_ext_b1 > uirs_alone_b1
 
 # Write notes
 notes <- c(
-  "# Nomogram Standardization Fix -- Results Notes",
+  "# Nomogram Standardization: Results Notes",
   "",
   "## Frozen standardization parameters (TCGA training distribution)",
   sprintf("- mean_TCGA = %.6f", mean_TCGA),
@@ -589,21 +589,25 @@ notes <- c(
   "## Internal performance (TCGA)",
   sprintf("- C-index: %.4f (95%% CI: %.4f-%.4f)", c_int, ci_int[1], ci_int[2]),
   sprintf("- Samples: %d, Events: %d", nrow(nomo_df), sum(nomo_df$OS)),
-  sprintf("- Global PH: p=%.4f", ph_test$table["GLOBAL", "p"]),
+  if (ph_test$table["GLOBAL", "p"] < 1e-4) {
+    "- Global proportional-hazards test: p < 0.0001"
+  } else {
+    sprintf("- Global proportional-hazards test: p = %.4f", ph_test$table["GLOBAL", "p"])
+  },
   "",
   "## External calibration slopes",
-  "| Cohort | Timepoint | Old Slope | New Slope | Status |",
+  "| Cohort | Timepoint | Old slope | New slope | Direction |",
   "|--------|-----------|-----------|-----------|--------|",
   sprintf("| CGGA-b1 | 12mo | %.3f | %.4f | %s |",
           old_slope_b1, new_slope_b1,
-          if (slope_fixed_b1) "FIXED (+)" else "STILL NEGATIVE"),
+          if (slope_fixed_b1) "Restored to positive" else "Still negative"),
   sprintf("| CGGA-b1 | 36mo | %.3f | %.4f | |",
           old_slope_b1, cal_b1[["36"]]$cal_slope),
   sprintf("| CGGA-b1 | 60mo | %.3f | %.4f | |",
           old_slope_b1, cal_b1[["60"]]$cal_slope),
   sprintf("| CGGA-b2 | 12mo | %.3f | %.4f | %s |",
           old_slope_b2, new_slope_b2,
-          if (slope_fixed_b2) "FIXED (+)" else "STILL NEGATIVE"),
+          if (slope_fixed_b2) "Restored to positive" else "Still negative"),
   sprintf("| CGGA-b2 | 36mo | %.3f | %.4f | |",
           old_slope_b2, cal_b2[["36"]]$cal_slope),
   sprintf("| CGGA-b2 | 60mo | %.3f | %.4f | |",
@@ -621,27 +625,41 @@ notes <- c(
   sprintf("| CGGA-b2 | Nomogram_z | %.4f | %.4f-%.4f |",
           nomo_c_b2_rev$cindex, nomo_c_b2_rev$ci_low, nomo_c_b2_rev$ci_high),
   "",
-  "## VERDICT",
-  sprintf("- CGGA-b1 calibration slope: %.4f (old: %.3f) -> %s",
-          new_slope_b1, old_slope_b1,
-          if (slope_fixed_b1) "POSITIVE -- direction restored" else "STILL NEGATIVE -- fix incomplete"),
-  sprintf("- CGGA-b2 calibration slope: %.4f (old: %.3f) -> %s",
-          new_slope_b2, old_slope_b2,
-          if (slope_fixed_b2) "POSITIVE -- direction restored" else "STILL NEGATIVE -- fix incomplete"),
-  sprintf("- LP direction CGGA-b1: %s (C_rev=%.4f)", direction_b1, nomo_c_b1_rev$cindex),
-  sprintf("- LP direction CGGA-b2: %s (C_rev=%.4f)", direction_b2, nomo_c_b2_rev$cindex),
-  sprintf("- Nomogram_z vs UIRS_z alone: delta-C = %.4f (b1), %.4f (b2)",
-          nomo_ext_b1 - uirs_alone_b1,
-          nomo_c_b2_rev$cindex - uirs_alone_b2),
-  "",
+  "## Interpretation",
+  ""
+)
+
+delta_b1 <- nomo_ext_b1 - uirs_alone_b1
+delta_b2 <- nomo_c_b2_rev$cindex - uirs_alone_b2
+
+interp <- paste0(
   if (slope_fixed_b1 && slope_fixed_b2) {
-    "OVERALL VERDICT: STANDARDIZATION FIXED EXTERNAL CALIBRATION.\nBoth CGGA cohorts now show positive calibration slopes and correct LP direction.\n"
+    "Freezing the standardization parameters at the TCGA training distribution restores external calibration in both validation cohorts. "
   } else if (slope_fixed_b1 || slope_fixed_b2) {
-    "OVERALL VERDICT: PARTIALLY FIXED.\nOne cohort calibrates externally, the other still shows issues.\n"
+    "Freezing the standardization parameters at the TCGA training distribution restores external calibration in one of the two validation cohorts. "
   } else {
-    "OVERALL VERDICT: STANDARDIZATION ALONE DID NOT FIX EXTERNAL CALIBRATION.\nThe nomogram still does not generalize externally. The manuscript should report\nthe UIRS signature alone (external C ~0.73) with the nomogram as internal-only.\n"
+    "Freezing the standardization parameters at the TCGA training distribution does not restore external calibration in either validation cohort. "
+  },
+  sprintf("The CGGA-b1 calibration slope moves from %.3f to %.4f and the CGGA-b2 slope from %.3f to %.4f, so both are now %s. ",
+          old_slope_b1, new_slope_b1, old_slope_b2, new_slope_b2,
+          if (slope_fixed_b1 && slope_fixed_b2) "positive" else "as tabulated above"),
+  sprintf("The linear predictor direction is %s in each cohort, with C_rev = %.4f in CGGA-b1 and %.4f in CGGA-b2. ",
+          if (direction_b1 == direction_b2) direction_b1 else paste0(direction_b1, " in CGGA-b1 and ", direction_b2),
+          nomo_c_b1_rev$cindex, nomo_c_b2_rev$cindex),
+  sprintf("Relative to UIRS_z alone the nomogram changes discrimination by delta-C = %+.4f in CGGA-b1 and %+.4f in CGGA-b2, ",
+          delta_b1, delta_b2),
+  if (delta_b1 < 0 && delta_b2 > 0) {
+    "so it helps in the second cohort and is marginally worse in the first."
+  } else if (delta_b1 > 0 && delta_b2 < 0) {
+    "so it helps in the first cohort and is marginally worse in the second."
+  } else if (delta_b1 > 0 && delta_b2 > 0) {
+    "so it helps in both cohorts."
+  } else {
+    "so it improves discrimination in neither cohort."
   }
 )
+
+notes <- c(notes, strwrap(interp, width = 86))
 
 writeLines(notes, file.path(RES_DIR, "nomogram_standardized_notes.md"))
 cat(paste(notes, collapse = "\n"), "\n")

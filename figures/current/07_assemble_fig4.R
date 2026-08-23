@@ -1,5 +1,5 @@
 # ============================================================================
-# Figure 4 master composite assembly: (4A|4B) / (4C|4D|4E) / (4F|4G) / (4I)
+# Figure 4 master composite assembly: (4A|4B) / (4C|4D|4E) / (4F|4G) / (4H)
 #
 # ASSEMBLY-MECHANISM MIGRATION (this session, per explicit coordinator/user
 # process-discipline directive): rebuilt from raw grid.layout()/pushViewport()
@@ -23,7 +23,7 @@
 # plot_layout(widths=...)) combine correctly under an outer
 # plot_layout(heights=...).
 #
-# Non-ggplot content handling (panel 4A raster+legend, panel 4I letterbox):
+# Non-ggplot content handling (panel 4A raster+legend, panel 4H letterbox):
 # each is bundled into a single grob and passed to patchwork::wrap_elements
 # (full = ...), which treats it as one composable patchwork element. Panel
 # 4A's chord diagram is rasterized ONCE, at exactly its final slot size
@@ -33,7 +33,7 @@
 # raster content must not be re-scaled after being fixed at final size.
 #
 # IMPORTANT bundling-mechanism finding (this session, part 1): the first
-# migration attempt bundled panel 4A/4I via grid::grid.grabExpr() wrapping a
+# migration attempt bundled panel 4A/4H via grid::grid.grabExpr() wrapping a
 # NESTED pushViewport(viewport(layout = grid.layout(...))) / layout.pos.col
 # structure, then passed the captured grob to wrap_elements(full = ...).
 # That rendered correctly as an ISOLATED single-panel test but silently
@@ -46,7 +46,7 @@
 # gtables are the same object type ggplotGrob() itself returns -- and attach
 # the raster's own fixed-size viewport directly to its `vp` slot
 # (grob$vp <- viewport(...)) rather than via an external
-# pushViewport/popViewport pair. Panel 4I uses the same `$vp <-` attachment
+# pushViewport/popViewport pair. Panel 4H uses the same `$vp <-` attachment
 # technique. grid.grabExpr() is still used, but ONLY as a small leaf-level
 # capture of ComplexHeatmap::draw() (no nested grid.layout of this script's
 # own construction).
@@ -119,23 +119,23 @@
 # DEVIATION FROM BLUEPRINT LAYOUT (disclosed here + delivery report, carried
 # from a prior session -- NOT revisited this session):
 # manuscript/frontiers_immunol_skeleton/03_figure_composition_blueprint.md
-# specifies row 4 as (4H|4I) at a 40mm row height (total figure height
+# specifies row 4 as (heatmap|schematic) at a 40mm row height (total figure height
 # 75+55+55+40=225mm, "at upper limit"). Empirical rendering demonstrated
 # panel 4H (4-row x 16-col annotated correlation heatmap with cohort
 # annotation + legend) needs ~50mm minimum height alone, more than the entire
-# row-4 budget (40mm) has for BOTH 4H and 4I combined -- a genuine minimum-
+# row-4 budget (40mm) has for BOTH of them combined -- a genuine minimum-
 # legible-footprint conflict for a square-cell heatmap (figure-aspect-
 # integrity.md: "if a cell is too small ... the layout contract needs
 # adjustment, not the panel"). The blueprint itself pre-authorizes exactly
-# this contingency ("If total height >225mm: move 4H (heatmap) to
-# Supplementary Figure S5", stated twice) and S5 is independently pre-listed
-# in the Supplementary Figures roster as the expanded version of 4H. This
-# composite applies that pre-authorized fallback: 4H is DROPPED from the main
-# Fig4 composite; row 4 becomes 4I only (full width, letterboxed at its
-# intrinsic 132x32mm). Fig4 is rendered as an 8-panel figure
-# (4A,4B,4C,4D,4E,4F,4G,4I). 05_panel_4H_heatmap.R remains fully built and
-# ready to reuse for S5 rendering -- S5 itself is out of scope for this
-# Fig4-only rendering task.
+# this contingency ("If total height >225mm: move the heatmap to a
+# supplementary figure", stated twice), and the supplementary roster
+# pre-lists it as the expanded version of that panel. This composite applies
+# that pre-authorized fallback: the heatmap is DROPPED from the main Fig4
+# composite and becomes Supplementary Figure S1 (rendered by
+# 08_supp_fig_s1.R from 05_supp_s1_heatmap.R); the schematic becomes panel
+# 4H and occupies the last row alone, full width, letterboxed at its
+# intrinsic 132x32mm. Fig4 is therefore an eight-panel figure lettered
+# 4A-4H with no gap.
 #
 # IMPORTANT bundling-mechanism finding (this session, part 4 -- found during
 # the mandatory zoom-in QC gate AFTER part 3's "a"-tag fix, while re-verifying
@@ -189,8 +189,8 @@
 # ~59mm at 90mm -> ~31mm/53% slack, comfortably the most generous of the
 # three). This costs +21mm of total figure height (55mm -> 76mm for the
 # forest section), which the coordinator's raised 245mm cap (was 225mm)
-# was explicitly sized to absorb. Panel 4I's own redesign (see
-# 06_panel_4I_schematic.R) costs 0mm of extra height (fixed by widening its
+# was explicitly sized to absorb. Panel 4H's own redesign (see
+# 06_panel_4H_schematic.R) costs 0mm of extra height (fixed by widening its
 # canvas, not heightening it, since it already sat alone in a full-width
 # row), leaving headroom. New total: 75+44+32+55+36 = 242mm (<=245mm cap).
 # ============================================================================
@@ -209,7 +209,7 @@ source(file.path(FIGDIR, "01_panel_4A_circos.R"))
 source(file.path(FIGDIR, "02_panel_4B_bars.R"))
 source(file.path(FIGDIR, "03_panel_4CDE_forest.R"))
 source(file.path(FIGDIR, "04_panel_4FG_scatter.R"))
-source(file.path(FIGDIR, "06_panel_4I_schematic.R"))
+source(file.path(FIGDIR, "06_panel_4H_schematic.R"))
 
 CANVAS_W_MM <- GEOM$width_double_mm            # 180
 # ============================================================================
@@ -256,12 +256,12 @@ H_A  <- 75  # row1: 4A alone (left) / top portion of 4B (right)
 H_C  <- 44  # row2: 4C alone (left) / bottom portion of 4B (right)
 H_DE <- 44  # row3: 4D | 4E
 H_FG <- 52  # row4: 4F | 4G
-H_I  <- 30  # row5: 4I, full width
+H_SCHEM <- 30  # row5: 4H schematic, full width
 
 ROW_H_LEFT  <- c(H_A, H_C, H_DE, H_FG)         # 4A / 4C / 4D / 4F stack
 ROW_H_RIGHT <- c(H_A + H_C, H_DE, H_FG)        # 4B / 4E / 4G stack
 H_BODY <- H_A + H_C + H_DE + H_FG              # 215mm (rows 1-4 combined)
-CANVAS_H_MM <- H_BODY + H_I                    # 245 (<=245mm cap)
+CANVAS_H_MM <- H_BODY + H_SCHEM                # 245 (<=245mm cap)
 
 OUT_DIR <- "figures"
 PDF_PATH <- file.path(OUT_DIR, "Fig4_BLOC1S1_cellchat.pdf")
@@ -320,19 +320,19 @@ panel_4A_raster_legend_grob <- function() {
   gt
 }
 
-## ---- Panel 4I: letterboxed at its intrinsic 172x32mm footprint (widened -
+## ---- Panel 4H: letterboxed at its intrinsic 172x32mm footprint (widened -
 ## from 132mm this session, see below) within a full-width 180mm row cell -
 ## (row 4 has no second panel after 4H moved to
 ## S5). A fixed-size viewport is attached directly to the ggplotGrob's own
 ## `vp` slot (rather than an external grid.grabExpr()-wrapped
 ## pushViewport/popViewport pair, which was the mechanism implicated in the
-## panel-4A clipping bug) -- panel 4I's own build function is untouched, so
+## panel-4A clipping bug) -- panel 4H's own build function is untouched, so
 ## this remains a pure assembly-mechanism change. Confirmed via isolated
 ## reproduction that wrap_elements(full=...) centers/letterboxes a
 ## fixed-mm grob inside a larger cell rather than stretching it.
-panel_4I_letterboxed_grob <- function() {
-  g <- ggplotGrob(build_panel_4I())
-  # intrinsic canvas widened 132->172mm this session (06_panel_4I_schematic.R
+panel_4H_letterboxed_grob <- function() {
+  g <- ggplotGrob(build_panel_4H())
+  # intrinsic canvas widened 132->172mm this session (06_panel_4H_schematic.R
   # font-size-overhaul redesign: wider boxes to fit 8pt 2-line labels;
   # height unchanged at 32mm -- see that file's header comment).
   g$vp <- viewport(width = unit(172, "mm"), height = unit(32, "mm"))
@@ -378,12 +378,12 @@ right_col <- wrap_elements(full = highlight_pdl1_strip(build_panel_4B())) /
 body <- (left_col | right_col) +
   plot_layout(widths = c(90, 90))
 
-## ---- Row 5: 4I only, letterboxed, full width -------------------------------
-row5 <- wrap_elements(full = panel_4I_letterboxed_grob())
+## ---- Row 5: 4H only, letterboxed, full width -------------------------------
+row5 <- wrap_elements(full = panel_4H_letterboxed_grob())
 
-## ---- Stack body (rows 1-4) above row 5 (4I) --------------------------------
+## ---- Stack body (rows 1-4) above row 5 (4H) --------------------------------
 fig4 <- body / row5 +
-  plot_layout(heights = c(H_BODY, H_I))
+  plot_layout(heights = c(H_BODY, H_SCHEM))
 
 cairo_pdf(PDF_PATH, width = mm2in(CANVAS_W_MM), height = mm2in(CANVAS_H_MM), family = FONT_FAMILY)
 print(fig4)

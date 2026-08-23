@@ -75,8 +75,10 @@ for df, name in [(disc_pb, "discovery_pb"), (val_pb, "validation_pb")]:
 # 2. BH-FDR per dataset, family = all non-circular pseudobulk correlations
 # ──────────────────────────────────────────
 report_lines = []
-report_lines.append("# BLOC1S1 Pseudobulk Correlation — BH-FDR Correction Report")
-report_lines.append(f"Date: 2026-06-23")
+report_lines.append("# BLOC1S1 Pseudobulk Correlation: BH-FDR Correction Report")
+report_lines.append("")
+report_lines.append("Generated 2026-06-23 from the discovery and validation pseudobulk correlation tables")
+report_lines.append("in `results/revision2_bloc1s1_scrna/`.")
 report_lines.append("")
 
 for df, name, n_col in [(disc_pb, "GSE131928_discovery", "n_patients"),
@@ -157,7 +159,7 @@ report_lines.append("| cell_type | n_patients | flag |")
 report_lines.append("|-----------|------------|------|")
 small_ct = []
 for _, r in celltype_n.iterrows():
-    flag = "**EXPLORATORY (n < 15)**" if r["n_patients"] < 15 else "OK"
+    flag = "**Exploratory (n < 15)**" if r["n_patients"] < 15 else "OK"
     if r["n_patients"] < 15:
         small_ct.append(r["cell_type"])
     report_lines.append(f"| {r['cell_type']} | {r['n_patients']} | {flag} |")
@@ -342,7 +344,7 @@ if len(disc_surv_sig) > 0:
     # Check small-sample flags
     for _, r in disc_surv_sig.iterrows():
         if r['n_patients'] < 15:
-            report_lines.append(f"    ⚠ Small sample (n={r['n_patients']}) — exploratory only")
+            report_lines.append(f"    Small sample (n={r['n_patients']}) — exploratory only")
 report_lines.append("")
 
 report_lines.append("### Validation (GSE182109, 10X)")
@@ -354,7 +356,7 @@ if len(val_surv_sig) > 0:
 report_lines.append("")
 
 # Key findings
-report_lines.append("### Key conclusions")
+report_lines.append("### Conclusions")
 report_lines.append("")
 
 # Count significant BLOC1S1 correlations
@@ -377,14 +379,14 @@ report_lines.append("**BLOC1S1-PERK direction change:**")
 report_lines.append("  In discovery (Smart-seq2), BLOC1S1-PERK correlations are mostly weak and not significant")
 report_lines.append("  (rho range approximately -0.13 to -0.47). In validation (10X), the direction becomes")
 report_lines.append("  strongly negative (rho = -0.767 for PERK_ATF4_clean in Malignant cells; -0.700 in CD4_T;")
-report_lines.append("  -0.750 in CD8_T). This may reflect platform differences (Smart-seq2 vs 10X capture")
-report_lines.append("  efficiency for lowly-expressed PERK pathway genes), differences in cell-type sample sizes,")
-report_lines.append("  or biological differences between the GSE131928 (adult glioma) and GSE182109 (pediatric")
-report_lines.append("  glioma) cohorts. This observation is reported for Discussion — no causal interpretation")
-report_lines.append("  is implied.")
+report_lines.append("  -0.750 in CD8_T). Candidate explanations include platform differences, since Smart-seq2")
+report_lines.append("  and 10X differ in capture efficiency for lowly-expressed PERK pathway genes; differences")
+report_lines.append("  in cell-type sample sizes; and cohort composition, GSE131928 being Smart-seq2 GBM and")
+report_lines.append("  GSE182109 an immune-cell atlas spanning newly diagnosed GBM, recurrent GBM and lower-grade")
+report_lines.append("  glioma. These data cannot distinguish among them.")
 report_lines.append("")
 
-report_lines.append("**Robust finding suitable for manuscript text:**")
+report_lines.append("**Finding reproduced across both platforms:**")
 report_lines.append("  BLOC1S1-ALR_score positive correlation survives FDR correction in both discovery")
 report_lines.append("  (Astrocyte rho=0.593, TAM rho=0.779, Malignant rho=0.677) and validation")
 report_lines.append("  (Astrocyte rho=0.795, CD4_T rho=0.905, CD8_T rho=0.934, Endothelial rho=0.857,")

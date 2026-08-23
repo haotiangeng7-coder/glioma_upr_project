@@ -275,10 +275,10 @@ write.csv(comp_df, file.path(RES_DIR, "published_signature_comparison.csv"), row
 # 11. Notes
 # =============================================================================
 notes <- c(
-  "# Published Signature Comparison -- Notes",
+  "# Published Signature Comparison: Notes",
   "",
   "## UIRS (reference)",
-  sprintf("- 15-gene LASSO->CoxPH signature with strata(IDH)"),
+  "- 15-gene signature, LASSO-selected then fitted by CoxPH with strata(IDH)",
   sprintf("- C-index on CGGA-batch1 (blind test): %.4f (%.4f-%.4f)", uirs_c$cindex, uirs_c$ci_low, uirs_c$ci_high),
   sprintf("- N = %d, events = %d", nrow(cgga1_val), sum(cgga1_val$status == 1)),
   "",

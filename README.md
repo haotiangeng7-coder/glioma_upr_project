@@ -83,8 +83,7 @@ not retained, so this repository does not contain a script that redraws
 them. The data behind them is fully reproducible — each panel is backed by a
 result table produced by the analysis scripts here, and the panel-to-table
 mapping is recorded in the figure composition blueprint distributed with the
-manuscript. Only the composition step is unscripted, and this is stated
-rather than implied.
+manuscript. Only the composition step is unscripted.
 
 ## Data availability
 
