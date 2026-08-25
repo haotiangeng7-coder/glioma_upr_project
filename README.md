@@ -1,5 +1,12 @@
 # Unfolded Protein Response Activation Defines an IDH-Independent Immune-Exclusion Program in Glioma, Anchored by the Inflammatory Caspase CASP4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22090049.svg)](https://doi.org/10.5281/zenodo.22090049)
+
+This repository is archived on Zenodo. The badge above resolves to the latest
+archived version; release v1.0.0, the version accompanying the submitted
+manuscript, is permanently citable as
+[10.5281/zenodo.22090050](https://doi.org/10.5281/zenodo.22090050).
+
 This repository contains the complete analysis code for the manuscript
 "Unfolded Protein Response Activation Defines an IDH-Independent
 Immune-Exclusion Program in Glioma, Anchored by the Inflammatory Caspase
