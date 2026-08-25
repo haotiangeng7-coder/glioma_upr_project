@@ -1,0 +1,24 @@
+{
+  "upload_type": "software",
+  "access_right": "open",
+  "title": "Analysis code for: Unfolded Protein Response Activation Defines an IDH-Independent Immune-Exclusion Program in Glioma, Anchored by the Inflammatory Caspase CASP4",
+  "description": "<p>Analysis code accompanying the study of unfolded protein response activation as an IDH-independent immune-exclusion program in glioma. The repository contains the R and Python scripts used for bulk transcriptomic subtyping, single-cell analysis, immune deconvolution, survival modelling of the 15-gene UPR immune-related score, and every figure in the manuscript. Input data are the public TCGA, CGGA and GEO cohorts named in the manuscript Methods; no restricted or newly generated data are included.</p>",
+  "creators": [
+    {
+      "name": "Geng, Haotian",
+      "affiliation": "Department of Neurosurgery, Zhengzhou University, Zhengzhou, Henan, China",
+      "orcid": "0009-0003-0106-4022"
+    }
+  ],
+  "keywords": [
+    "glioma",
+    "unfolded protein response",
+    "immune exclusion",
+    "CASP4",
+    "prognostic signature",
+    "single-cell RNA sequencing",
+    "tumour microenvironment",
+    "bioinformatics"
+  ],
+  "language": "eng"
+}

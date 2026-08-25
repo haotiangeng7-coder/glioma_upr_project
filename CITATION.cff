@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it using the metadata below."
+title: "Analysis code for: Unfolded Protein Response Activation Defines an IDH-Independent Immune-Exclusion Program in Glioma, Anchored by the Inflammatory Caspase CASP4"
+type: software
+authors:
+  - family-names: Geng
+    given-names: Haotian
+    email: haotiangeng7@gmail.com
+    orcid: "https://orcid.org/0009-0003-0106-4022"
+    affiliation: "Department of Neurosurgery, Zhengzhou University, Zhengzhou, Henan, China"
+repository-code: "https://github.com/haotiangeng7-coder/glioma_upr_project"
+license: MIT
+version: "1.0"
+date-released: "2026-08-23"
+keywords:
+  - glioma
+  - unfolded protein response
+  - immune exclusion
+  - CASP4
+  - prognostic signature
+  - single-cell RNA sequencing
