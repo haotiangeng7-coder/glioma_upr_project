@@ -1,21 +1,18 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite it using the metadata below."
-title: "Analysis code for: Unfolded Protein Response Activation Defines an IDH-Independent Immune-Exclusion Program in Glioma, Anchored by the Inflammatory Caspase CASP4"
-type: software
+message: "If you use this code or these results, please cite the article and this archive."
+title: "Code and derived results for: Beyond IDH Stratification: Unfolded Protein Response Activity Couples to the TGF-β Axis in IDH-Wildtype Glioblastoma Independently of Hypoxia"
+version: "2.0.0"
+date-released: "2026-12-05"
+license: MIT
 authors:
   - family-names: Geng
     given-names: Haotian
-    email: haotiangeng7@gmail.com
+    affiliation: "Department of Neurosurgery, Zhengzhou University, Zhengzhou, China"
     orcid: "https://orcid.org/0009-0003-0106-4022"
-    affiliation: "Department of Neurosurgery, Zhengzhou University, Zhengzhou, Henan, China"
+  - family-names: Jiang
+    given-names: Zesong
+    affiliation: "School of Clinical Medicine, Jining Medical University, Jining, China"
+    orcid: "https://orcid.org/0009-0007-3040-2907"
+doi: "10.5281/zenodo.22090049"
 repository-code: "https://github.com/haotiangeng7-coder/glioma_upr_project"
-license: MIT
-version: "1.0"
-date-released: "2026-08-23"
-keywords:
-  - glioma
-  - unfolded protein response
-  - immune exclusion
-  - CASP4
-  - prognostic signature
-  - single-cell RNA sequencing
+keywords: [unfolded protein response, glioblastoma, TGF-beta, IDH, confounding, tumor microenvironment, meta-analysis]

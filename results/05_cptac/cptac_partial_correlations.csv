@@ -1,0 +1,3 @@
+"test","n","partial_rho","p"
+"UPR78 prot ~ AntigenPres prot | Myeloid prot",96,0.105352480425468,0.309588309868554
+"CASP4 prot ~ AntigenPres prot | Myeloid prot",96,0.182520106208608,0.076670794395618

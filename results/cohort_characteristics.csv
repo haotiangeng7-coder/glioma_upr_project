@@ -1,0 +1,12 @@
+Characteristic,TCGA (GBM+LGG),CGGA batch 2,CGGA batch 1,GSE16011,GSE43378
+"Cases analyzed, n",739,657,313,263,50
+"Age, years, median (IQR)",49.0 (36.0–61.0),43.0 (34.8–52.0),42.0 (36.0–51.0),51.4 (38.2–61.3),55.5 (42.0–67.0)
+"Male, n (%)",429 (58.1),374 (56.9),197 (62.9),174 (66.2),34 (68.0)
+"WHO grade 2 / 3 / 4, n",191 / 224 / 267,172 / 248 / 237,98 / 74 / 137,23 / 83 / 153,5 / 13 / 32
+"IDH mutant / wildtype / not assessed, n",396 / 320 / 23,333 / 276 / 48,167 / 145 / 1,Not deposited,Not deposited
+"IDH-wildtype grade 4, n (analyzed)",232,182,98,–,–
+"MGMT methylated / unmethylated, n",484 / 194,304 / 218,152 / 143,Not deposited,Not deposited
+"Deaths, n (%)",356 (48.2),394 (60.0),218 (69.6),234 (89.0),42 (84.0)
+"Median OS, months (95% CI)",32.4 (26.9–39.7),34.7 (29.3–44.5),30.3 (22.3–36.9),15.2 (13.0–19.2),17.9 (13.7–27.2)
+
+"Note: TCGA: 845 aliquot-level records from 739 patients. The IDH-annotated subset comprises 797 aliquot profiles from 716 patients. GSE16011 excludes 8 non-tumor controls; the remaining 4 grade 1 cases in GSE16011 are counted in the total but not in the grade row. The IDH-wildtype grade 4 row gives the patients entering the primary continuous-exposure analysis, with one record per patient (TCGA: primary aliquot). Grade and molecular fields not deposited for the GEO cohorts are marked."

@@ -1,0 +1,63 @@
+R version 4.5.2 (2025-10-31)
+Platform: aarch64-apple-darwin25.0.0
+Running under: macOS 27.0
+
+Matrix products: default
+BLAS:   /opt/homebrew/Cellar/openblas/0.3.31/lib/libopenblasp-r0.3.31.dylib 
+LAPACK: /opt/homebrew/Cellar/r/4.5.2_1/lib/R/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/Chicago
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] metafor_4.8-0       numDeriv_2016.8-1.1 metadat_1.4-0      
+[4] Matrix_1.7-4        estimate_1.0.13     dplyr_1.2.1        
+[7] GSVA_2.4.4         
+
+loaded via a namespace (and not attached):
+ [1] KEGGREST_1.50.0             SummarizedExperiment_1.40.0
+ [3] babelgene_22.9              rjson_0.2.23               
+ [5] rhdf5_2.54.1                Biobase_2.70.0             
+ [7] lattice_0.22-7              mathjaxr_2.0-0             
+ [9] rhdf5filters_1.22.0         vctrs_0.7.3                
+[11] tools_4.5.2                 generics_0.1.4             
+[13] curl_7.1.0                  stats4_4.5.2               
+[15] parallel_4.5.2              tibble_3.3.1               
+[17] AnnotationDbi_1.72.0        RSQLite_2.4.6              
+[19] blob_1.3.0                  pkgconfig_2.0.3            
+[21] S4Vectors_0.48.1            sparseMatrixStats_1.22.0   
+[23] assertthat_0.2.1            graph_1.88.1               
+[25] lifecycle_1.0.5             compiler_4.5.2             
+[27] Biostrings_2.78.0           Seqinfo_1.0.0              
+[29] codetools_0.2-20            pillar_1.11.1              
+[31] crayon_1.5.3                BiocParallel_1.44.0        
+[33] SingleCellExperiment_1.32.0 DelayedArray_0.36.0        
+[35] cachem_1.1.0                magick_2.9.0               
+[37] abind_1.4-8                 nlme_3.1-168               
+[39] digest_0.6.39               tidyselect_1.2.1           
+[41] rsvd_1.0.5                  BiocSingular_1.26.1        
+[43] splines_4.5.2               fastmap_1.2.0              
+[45] grid_4.5.2                  cli_3.6.6                  
+[47] SparseArray_1.10.8          magrittr_2.0.5             
+[49] S4Arrays_1.10.1             survival_3.8-3             
+[51] XML_3.99-0.22               h5mread_1.2.1              
+[53] GSEABase_1.72.0             withr_3.0.3                
+[55] bit64_4.6.0-1               XVector_0.50.0             
+[57] httr_1.4.8                  matrixStats_1.5.0          
+[59] bit_4.6.0                   png_0.1-9                  
+[61] ScaledMatrix_1.18.0         SpatialExperiment_1.20.0   
+[63] beachmat_2.26.0             memoise_2.0.1              
+[65] memuse_4.2-3                HDF5Array_1.38.0           
+[67] GenomicRanges_1.62.1        IRanges_2.44.0             
+[69] irlba_2.3.7                 msigdbr_25.1.1             
+[71] rlang_1.2.0                 Rcpp_1.1.1-1.1             
+[73] xtable_1.8-8                glue_1.8.1                 
+[75] DBI_1.2.3                   BiocGenerics_0.56.0        
+[77] annotate_1.88.0             R6_2.6.1                   
+[79] Rhdf5lib_1.32.0             MatrixGenerics_1.22.0      

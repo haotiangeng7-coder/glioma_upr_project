@@ -1,0 +1,4 @@
+"test","n","partial_rho","p"
+"prot_UPR78 ~ TGFB1 prot | Myeloid + Hypoxia prot",96,0.498905367885006,3.08874927972545e-07
+"prot_UPR_TME ~ TGFB1 prot | Myeloid + Hypoxia prot",96,0.4904341993343,5.22802192363526e-07
+"prot_UPR_malignant ~ TGFB1 prot | Myeloid + Hypoxia prot",96,0.295025727902841,0.00389362064153027
